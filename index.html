@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI开发科普游戏 - 开发者入门平台</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-robot"></i>
+                <span>AI开发游戏</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link active">首页</a>
+                <a href="#learn" class="nav-link">学习</a>
+                <a href="#build" class="nav-link">构建</a>
+                <a href="#community" class="nav-link">社区</a>
+                <a href="#profile" class="nav-link">个人中心</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要内容区域 -->
+    <main class="main-content">
+        <!-- 首页部分 -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>欢迎来到AI开发世界</h1>
+                    <p>通过游戏化的方式学习AI应用开发，从零基础到构建你的第一个AI应用</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="showSection('learn')">开始学习</button>
+                        <button class="btn btn-secondary" onclick="showSection('build')">立即构建</button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="ai-robot">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 学习路径概览 -->
+            <div class="learning-path">
+                <h2>学习路径</h2>
+                <div class="path-cards">
+                    <div class="path-card">
+                        <div class="card-icon"><i class="fas fa-brain"></i></div>
+                        <h3>AI基础概念</h3>
+                        <p>了解机器学习、深度学习等核心概念</p>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 30%"></div>
+                        </div>
+                        <span class="progress-text">3/10 完成</span>
+                    </div>
+                    <div class="path-card">
+                        <div class="card-icon"><i class="fas fa-code"></i></div>
+                        <h3>实践项目</h3>
+                        <p>通过实际项目掌握AI应用开发</p>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 10%"></div>
+                        </div>
+                        <span class="progress-text">1/5 完成</span>
+                    </div>
+                    <div class="path-card">
+                        <div class="card-icon"><i class="fas fa-trophy"></i></div>
+                        <h3>成就系统</h3>
+                        <p>解锁徽章，展示你的学习成果</p>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 60%"></div>
+                        </div>
+                        <span class="progress-text">6/10 徽章</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 学习部分 -->
+        <section id="learn" class="section">
+            <div class="section-header">
+                <h2>AI概念学习</h2>
+                <p>通过互动式内容掌握AI核心概念</p>
+            </div>
+            
+            <div class="concept-grid">
+                <div class="concept-card completed">
+                    <div class="concept-icon"><i class="fas fa-check-circle"></i></div>
+                    <h3>什么是人工智能</h3>
+                    <p>了解AI的基本定义和应用领域</p>
+                    <button class="btn btn-small">已完成</button>
+                </div>
+                <div class="concept-card completed">
+                    <div class="concept-icon"><i class="fas fa-check-circle"></i></div>
+                    <h3>机器学习基础</h3>
+                    <p>理解监督学习、无监督学习的区别</p>
+                    <button class="btn btn-small">已完成</button>
+                </div>
+                <div class="concept-card current">
+                    <div class="concept-icon"><i class="fas fa-play-circle"></i></div>
+                    <h3>神经网络入门</h3>
+                    <p>学习神经网络的基本结构和工作原理</p>
+                    <button class="btn btn-primary btn-small" onclick="startLearning('neural-network')">开始学习</button>
+                </div>
+                <div class="concept-card locked">
+                    <div class="concept-icon"><i class="fas fa-lock"></i></div>
+                    <h3>深度学习概念</h3>
+                    <p>深入了解深度神经网络</p>
+                    <button class="btn btn-small" disabled>未解锁</button>
+                </div>
+                <div class="concept-card locked">
+                    <div class="concept-icon"><i class="fas fa-lock"></i></div>
+                    <h3>自然语言处理</h3>
+                    <p>学习文本处理和语言模型</p>
+                    <button class="btn btn-small" disabled>未解锁</button>
+                </div>
+                <div class="concept-card locked">
+                    <div class="concept-icon"><i class="fas fa-lock"></i></div>
+                    <h3>计算机视觉</h3>
+                    <p>图像识别和处理技术</p>
+                    <button class="btn btn-small" disabled>未解锁</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 构建部分 -->
+        <section id="build" class="section">
+            <div class="section-header">
+                <h2>可视化AI构建</h2>
+                <p>拖拽组件，构建你的AI应用</p>
+            </div>
+            
+            <div class="build-workspace">
+                <div class="component-panel">
+                    <h3>组件库</h3>
+                    <div class="component-category">
+                        <h4>数据输入</h4>
+                        <div class="component" draggable="true" data-type="text-input">
+                            <i class="fas fa-keyboard"></i>
+                            <span>文本输入</span>
+                        </div>
+                        <div class="component" draggable="true" data-type="file-upload">
+                            <i class="fas fa-upload"></i>
+                            <span>文件上传</span>
+                        </div>
+                    </div>
+                    <div class="component-category">
+                        <h4>AI模型</h4>
+                        <div class="component" draggable="true" data-type="chatbot">
+                            <i class="fas fa-comments"></i>
+                            <span>聊天机器人</span>
+                        </div>
+                        <div class="component" draggable="true" data-type="image-classifier">
+                            <i class="fas fa-image"></i>
+                            <span>图像分类</span>
+                        </div>
+                    </div>
+                    <div class="component-category">
+                        <h4>输出显示</h4>
+                        <div class="component" draggable="true" data-type="text-output">
+                            <i class="fas fa-align-left"></i>
+                            <span>文本显示</span>
+                        </div>
+                        <div class="component" draggable="true" data-type="chart">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>图表显示</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="canvas-area">
+                    <div class="canvas" id="buildCanvas">
+                        <div class="canvas-placeholder">
+                            <i class="fas fa-plus-circle"></i>
+                            <p>拖拽组件到这里开始构建</p>
+                        </div>
+                    </div>
+                    <div class="canvas-controls">
+                        <button class="btn btn-secondary" onclick="clearCanvas()">清空</button>
+                        <button class="btn btn-primary" onclick="runProject()">运行</button>
+                        <button class="btn btn-success" onclick="saveProject()">保存</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 社区部分 -->
+        <section id="community" class="section">
+            <div class="section-header">
+                <h2>社区作品</h2>
+                <p>发现其他开发者的精彩作品</p>
+            </div>
+            
+            <div class="project-grid">
+                <div class="project-card">
+                    <div class="project-image">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="project-info">
+                        <h3>智能客服机器人</h3>
+                        <p>by 张三</p>
+                        <div class="project-stats">
+                            <span><i class="fas fa-heart"></i> 42</span>
+                            <span><i class="fas fa-eye"></i> 128</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <i class="fas fa-image"></i>
+                    </div>
+                    <div class="project-info">
+                        <h3>图片风格转换器</h3>
+                        <p>by 李四</p>
+                        <div class="project-stats">
+                            <span><i class="fas fa-heart"></i> 35</span>
+                            <span><i class="fas fa-eye"></i> 89</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <div class="project-info">
+                        <h3>多语言翻译助手</h3>
+                        <p>by 王五</p>
+                        <div class="project-stats">
+                            <span><i class="fas fa-heart"></i> 67</span>
+                            <span><i class="fas fa-eye"></i> 203</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 个人中心部分 -->
+        <section id="profile" class="section">
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <div class="profile-info">
+                    <h2>开发者小明</h2>
+                    <p>AI学习者 · 已学习 15 天</p>
+                    <div class="profile-stats">
+                        <div class="stat">
+                            <span class="stat-number">3</span>
+                            <span class="stat-label">已完成概念</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">1</span>
+                            <span class="stat-label">构建项目</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">6</span>
+                            <span class="stat-label">获得徽章</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="achievements">
+                <h3>成就徽章</h3>
+                <div class="badge-grid">
+                    <div class="badge earned">
+                        <i class="fas fa-star"></i>
+                        <span>初学者</span>
+                    </div>
+                    <div class="badge earned">
+                        <i class="fas fa-brain"></i>
+                        <span>概念掌握</span>
+                    </div>
+                    <div class="badge earned">
+                        <i class="fas fa-code"></i>
+                        <span>首次构建</span>
+                    </div>
+                    <div class="badge">
+                        <i class="fas fa-trophy"></i>
+                        <span>项目专家</span>
+                    </div>
+                    <div class="badge">
+                        <i class="fas fa-users"></i>
+                        <span>社区贡献</span>
+                    </div>
+                    <div class="badge">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>AI大师</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 学习弹窗 -->
+    <div id="learningModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">神经网络入门</h3>
+                <span class="close" onclick="closeLearningModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="learning-content">
+                    <div class="concept-animation">
+                        <div class="neural-network">
+                            <div class="layer input-layer">
+                                <div class="neuron"></div>
+                                <div class="neuron"></div>
+                                <div class="neuron"></div>
+                            </div>
+                            <div class="layer hidden-layer">
+                                <div class="neuron"></div>
+                                <div class="neuron"></div>
+                                <div class="neuron"></div>
+                                <div class="neuron"></div>
+                            </div>
+                            <div class="layer output-layer">
+                                <div class="neuron"></div>
+                                <div class="neuron"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="concept-explanation">
+                        <h4>什么是神经网络？</h4>
+                        <p>神经网络是一种模仿人脑神经元工作方式的计算模型。它由多个层组成，每一层包含多个神经元（节点），通过连接权重传递信息。</p>
+                        <ul>
+                            <li><strong>输入层</strong>：接收原始数据</li>
+                            <li><strong>隐藏层</strong>：处理和转换数据</li>
+                            <li><strong>输出层</strong>：产生最终结果</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="quiz-section">
+                    <h4>小测试</h4>
+                    <div class="quiz-question">
+                        <p>神经网络中负责接收原始数据的是哪一层？</p>
+                        <div class="quiz-options">
+                            <label><input type="radio" name="q1" value="a"> A. 输出层</label>
+                            <label><input type="radio" name="q1" value="b"> B. 隐藏层</label>
+                            <label><input type="radio" name="q1" value="c"> C. 输入层</label>
+                        </div>
+                        <button class="btn btn-primary" onclick="checkAnswer()">提交答案</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
